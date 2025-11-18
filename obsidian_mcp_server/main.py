@@ -61,21 +61,25 @@ LOGGING_CONFIG = {
 }
 # --- End Uvicorn Logging Configuration ---
 
-# --- Main Execution Block ---
-if __name__ == "__main__":
+def main():
+    """Main entry point for the Obsidian MCP server."""
     # Configuration (use settings from config.py if available)
     HOST = settings.server_host # Get host from config
     PORT = settings.server_port # Get port from config
 
     print(f"Starting Obsidian MCP Server (via FastMCP internal server) on http://{HOST}:{PORT}")
-    
+
     # Directly run the FastMCP app, specifying SSE transport
     # Host/Port are configured during FastMCP initialization in mcp_server.py
     # log_config is not directly supported by FastMCP.run() (uses internal logging)
     try:
-        mcp_app.run(transport="sse") # Specify transport="sse"
+        mcp_app.run(transport="stdio") # Use stdio transport for MCP compatibility
     except Exception as run_e:
          print(f"An unexpected error occurred trying to run the MCP server: {run_e}")
+
+# --- Main Execution Block ---
+if __name__ == "__main__":
+    main()
 
 # Remove old FastAPI app instantiation and uvicorn.run call
 # app = FastAPI(...) 
